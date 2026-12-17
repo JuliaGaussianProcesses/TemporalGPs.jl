@@ -59,12 +59,13 @@ println("lti_sde:")
 
     @testset "static block_diagonal does not allocate" begin
         A, B, C = rand(SMatrix{3,3,Float64}), rand(SMatrix{1,1,Float64}), rand(SMatrix{2,3,Float64})
-        joined(As...) = TemporalGPs.block_diagonal(As...)
+        allocations(blocks) = @allocated TemporalGPs.block_diagonal(blocks...)
         for blocks in ((A,), (A, B), (A, B, C))
-            @test (@inferred joined(blocks...)) isa SMatrix
-            @test joined(blocks...) == TemporalGPs.block_diagonal(map(collect, blocks)...)
-            joined(blocks...)
-            @test (@allocated joined(blocks...)) == 0
+            joined = @inferred TemporalGPs.block_diagonal(blocks...)
+            @test joined isa SMatrix
+            @test joined == TemporalGPs.block_diagonal(map(collect, blocks)...)
+            allocations(blocks)
+            @test allocations(blocks) == 0
         end
     end
 
