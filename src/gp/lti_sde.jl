@@ -9,6 +9,13 @@ struct LTISDE{Tf<:GP, Tstorage<:StorageType} <: AbstractGP
     storage::Tstorage
 end
 
+"""
+    to_sde(f::GP, storage_type=ArrayStorage(Float64))
+
+Wrap `f` in an [`LTISDE`](@ref) so that inference in `f` is performed using its
+state-space (linear time-invariant SDE) representation. `storage_type` controls the
+array types used internally, e.g. `ArrayStorage(Float64)` or `SArrayStorage(Float64)`.
+"""
 function to_sde(f::GP, storage_type=ArrayStorage(Float64))
     return LTISDE(f, storage_type)
 end

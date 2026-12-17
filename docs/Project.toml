@@ -1,2 +1,9 @@
 [deps]
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+TemporalGPs = "e155a3c4-0841-43e1-8b83-a0e4f03cc18f"
+
+[sources]
+TemporalGPs = {path = ".."}
+
+[compat]
+Documenter = "1"
