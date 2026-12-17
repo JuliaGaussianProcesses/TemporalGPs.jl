@@ -166,10 +166,14 @@ function random_tv_gmm(rng::AbstractRNG, ordering, Dlat::Int, N::Int, s::Storage
     as = map(_ -> random_vector(rng, Dlat, s), 1:N)
     x0 = random_gaussian(rng, Dlat, s)
 
-    # For some reason this operation seems to be _incredibly_ inaccurate. My guess is that
-    # the numerics are horrible for some reason, but I'm not sure why. Hence we add a pretty
-    # large constant to the diagonal to ensure that all Qs are positive definite.
-    Qs = map(n -> x0.P - Symmetric(As[n] * x0.P * As[n]') + eltype(s)(1.0) * I, 1:N)
+    # `P - A P A'` is only positive semi-definite if `A` is contractive w.r.t. `P`, which a
+    # random `A` need not be. Shift each Q so that its smallest eigenvalue is at least 1,
+    # guaranteeing that all Qs are positive definite whatever `A` is drawn.
+    Qs = map(1:N) do n
+        Q = x0.P - Symmetric(As[n] * x0.P * As[n]')
+        λ_min = eigmin(Symmetric(collect(Q)))
+        return Q + eltype(s)(1 + max(0, -λ_min)) * I
+    end
 
     return GaussMarkovModel(ordering, As, as, Qs, x0)
 end
