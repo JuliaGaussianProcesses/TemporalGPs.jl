@@ -57,6 +57,17 @@ println("lti_sde:")
         )
     end
 
+    @testset "static block_diagonal does not allocate" begin
+        A, B, C = rand(SMatrix{3,3,Float64}), rand(SMatrix{1,1,Float64}), rand(SMatrix{2,3,Float64})
+        joined(As...) = TemporalGPs.block_diagonal(As...)
+        for blocks in ((A,), (A, B), (A, B, C))
+            @test (@inferred joined(blocks...)) isa SMatrix
+            @test joined(blocks...) == TemporalGPs.block_diagonal(map(collect, blocks)...)
+            joined(blocks...)
+            @test (@allocated joined(blocks...)) == 0
+        end
+    end
+
     @testset "SimpleKernel parameter types" begin
         storages = (
             (name="dense storage Float64", val=ArrayStorage(Float64)),
