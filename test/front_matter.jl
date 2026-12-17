@@ -1,6 +1,7 @@
 
 using AbstractGPs,
     BlockDiagonals,
+    ChainRules,
     FillArrays,
     JET,
     KernelFunctions,
@@ -13,11 +14,7 @@ using AbstractGPs,
     Test
 
 using AbstractGPs: var
-# TemporalGPs only targets Mooncake's reverse mode. Since Mooncake 0.5, `test_rule` checks
-# both forward and reverse mode by default, and forward mode lacks rules for some LAPACK
-# calls used here (e.g. `dgebal` inside `exp(::Matrix)`), so only reverse mode is tested.
-test_rule(args...; kwargs...) =
-    Mooncake.TestUtils.test_rule(args...; mode=Mooncake.ReverseMode, kwargs...)
+using Mooncake.TestUtils: test_rule
 using TemporalGPs:
     AbstractLGSSM,
     _filter,
