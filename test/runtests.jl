@@ -3,7 +3,7 @@ include("front_matter.jl")
 # Run the tests.
 @testset "TemporalGPs.jl" begin
 
-    if GROUP == "test util"
+    if GROUP in ("test util", "all")
         println("util:")
         @testset "util" begin
             include(joinpath("util", "scan.jl"))
@@ -13,7 +13,7 @@ include("front_matter.jl")
         end
     end
 
-    if GROUP == "test models"
+    if GROUP in ("test models", "all")
         @testset "models" begin
             println("models:")
             include(joinpath("models", "test_model_test_utils.jl"))
@@ -24,7 +24,7 @@ include("front_matter.jl")
         end
     end
 
-    if GROUP == "test gp"
+    if GROUP in ("test gp", "all")
         println("gp:")
         @testset "gp" begin
             include(joinpath("gp", "lti_sde.jl"))
@@ -32,7 +32,7 @@ include("front_matter.jl")
         end
     end
 
-    if GROUP == "test space_time"
+    if GROUP in ("test space_time", "all")
         println("space_time:")
         @testset "space_time" begin
             include(joinpath("space_time", "rectilinear_grid.jl"))

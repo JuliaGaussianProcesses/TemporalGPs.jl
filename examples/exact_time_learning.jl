@@ -11,6 +11,7 @@ using ADTypes # Way to specify algorithmic differentiation backend.
 using Optim # Standard optimisation algorithms.
 using ParameterHandling # Helper functionality for dealing with model parameters.
 import Mooncake # Algorithmic differentiation.
+import ChainRules # Loads Mooncake's rule for matrix `exp` (needed since Mooncake 0.5).
 
 # Declare model parameters using `ParameterHandling.jl` types.
 # var_kernel is the variance of the kernel, λ the inverse length scale, and var_noise the

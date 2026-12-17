@@ -2,14 +2,13 @@ using Documenter, TemporalGPs
 
 makedocs(;
     modules=[TemporalGPs],
-    format=Documenter.HTML(),
+    format=Documenter.HTML(; assets=String[]),
     pages=[
         "Home" => "index.md",
     ],
-    repo="https://github.com/JuliaGaussianProcesses/TemporalGPs.jl/blob/{commit}{path}#L{line}",
+    repo=Remotes.GitHub("JuliaGaussianProcesses", "TemporalGPs.jl"),
     sitename="TemporalGPs.jl",
     authors="willtebbutt <wt0881@my.bristol.ac.uk>",
-    assets=String[],
 )
 
 deploydocs(;

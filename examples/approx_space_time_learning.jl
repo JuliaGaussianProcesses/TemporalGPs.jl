@@ -15,6 +15,7 @@ using ADTypes # Way to specify algorithmic differentiation backend.
 using Optim # Standard optimisation algorithms.
 using ParameterHandling # Helper functionality for dealing with model parameters.
 import Mooncake # Algorithmic differentiation.
+import ChainRules # Loads Mooncake's rule for matrix `exp` (needed since Mooncake 0.5).
 
 using ParameterHandling: flatten
 

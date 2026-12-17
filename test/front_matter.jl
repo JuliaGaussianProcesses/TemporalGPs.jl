@@ -1,6 +1,7 @@
 
 using AbstractGPs,
     BlockDiagonals,
+    ChainRules,
     FillArrays,
     JET,
     KernelFunctions,
