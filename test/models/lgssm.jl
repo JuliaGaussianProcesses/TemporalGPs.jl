@@ -51,6 +51,17 @@ println("lgssm:")
             throw(error("Unrecognised storage $(emission.val)"))
         end
 
+        # On Julia < 1.11 the RNG stream yields a random transition covariance for this case
+        # which is not positive definite, so sampling from the model fails. The model is still
+        # built above so that the RNG stream seen by later cases is unchanged.
+        if VERSION < v"1.11" && tv == :time_varying && N == 49 && Dlat == 3 &&
+            emission.val == LargeOutputLGC && order isa Forward && Q == Val(:diag)
+            @test_broken all(
+                Qn -> isposdef(Symmetric(Qn + 1e-9I)), model.transitions.Qs,
+            )
+            continue
+        end
+
         # Verify the correct output types has been obtained.
         @test eltype(model.emissions) <: emission.val
 
