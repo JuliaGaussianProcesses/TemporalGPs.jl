@@ -446,7 +446,10 @@ Base.vcat(x::Zeros{T, 1}, y::Zeros{T, 1}) where {T} = Zeros{T}(length(x) + lengt
 
 block_diagonal(As::AbstractMatrix{T}...) where {T} = collect(BlockDiagonal(collect(As)))
 
-function block_diagonal(As::SMatrix...)
-    M = block_diagonal(map(collect, As)...)
-    return SMatrix{sum(map(A -> size(A, 1), As)), sum(map(A -> size(A, 2), As))}(M)
+"""The block-diagonal matrix of static blocks, with a size known at compile time."""
+block_diagonal(A::SMatrix) = A
+function block_diagonal(A::SMatrix{M,N}, B::SMatrix{P,Q}, others::SMatrix...) where {M,N,P,Q}
+    top = hcat(A, zeros(SMatrix{M,Q,eltype(B)}))
+    bottom = hcat(zeros(SMatrix{P,N,eltype(A)}), B)
+    return block_diagonal(vcat(top, bottom), others...)
 end
