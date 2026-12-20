@@ -88,4 +88,13 @@
         @test var(fx_post) ≈ m_and_v[2] rtol=1e-5
         @test logpdf(fx_post_naive, y_post) ≈ logpdf(fx_post, y_post) rtol=1e-5
     end
+
+    # A fixed jitter in the backward pass would be larger than the variance of these states.
+    @testset "precise observations, $(storage.name)" for storage in storages
+        f = GP(1e-12 * Matern52Kernel() + 100.0 * ConstantKernel())
+        x, y, x_pr = [0.0, 1.0], [0.0, 1e-4], [0.5]
+        naive = posterior(f(x, 1e-10), y)(x_pr)
+        sde = posterior(to_sde(f, storage.val)(x, 1e-10), y)(x_pr)
+        @test mean(sde) ≈ mean(naive) rtol=1e-2
+    end
 end
