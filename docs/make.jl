@@ -11,6 +11,4 @@ makedocs(;
     authors="willtebbutt <wt0881@my.bristol.ac.uk>",
 )
 
-deploydocs(;
-    repo="github.com/JuliaGaussianProcesses/TemporalGPs.jl",
-)
+deploydocs(; repo="github.com/JuliaGaussianProcesses/TemporalGPs.jl.git", push_preview=true)
