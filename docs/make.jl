@@ -10,7 +10,3 @@ makedocs(;
     sitename="TemporalGPs.jl",
     authors="willtebbutt <wt0881@my.bristol.ac.uk>",
 )
-
-deploydocs(;
-    repo="github.com/JuliaGaussianProcesses/TemporalGPs.jl",
-)
